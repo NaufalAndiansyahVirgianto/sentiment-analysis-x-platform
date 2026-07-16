@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Dashboard Analisis Sentimen</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard Analisis Sentimen</h1>
+        <h2>Analisis Komentar dari Thread Twitter</h2>
+
+        <div class="upload-section">
+            <p id="inputLabel">Masukkan URL Thread Twitter:</p>
+            <input type="text" id="urlInput" placeholder="Contoh: https://twitter.com/namapengguna/status/12345">
+            <button id="analyzeButton">Ambil Data & Analisis</button>
+            <button id="resetButton" style="display: none; margin-left: 10px; background-color: #f0ad4e;">Reset Tampilan</button>
+        </div>
+
+        <div id="dashboardContent" style="display: none;">
+            <div class="main-chart">
+                <div class="card">
+                    <h3>Sentimen Keseluruhan</h3>
+                    <div class="chart-container">
+                        <canvas id="overallSentimentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="card">
+                    <h3>Sentimen Pelayanan</h3>
+                    <div class="chart-container">
+                        <canvas id="pelayananChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Sentimen Produk</h3>
+                    <div class="chart-container">
+                        <canvas id="produkChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Sentimen Reputasi</h3>
+                    <div class="chart-container">
+                        <canvas id="reputasiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h2>Detail Analisis Sentimen</h2>
+                <table class="sentiment-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Komentar</th>
+                            <th>Sentimen</th>
+                            <th>Aspek</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sentimentTableBody">
+                    </tbody>
+                </table>
+                <div class="pagination-controls">
+                    <button id="prevPageBtn" disabled>Sebelumnya</button>
+                    <span id="pageInfo">Halaman 1 dari 1</span>
+                    <button id="nextPageBtn" disabled>Berikutnya</button>
+                </div>
+            </div>
+        </div>
+
+        <p id="emptyDashboardMessage" class="empty-dashboard-message">
+            Masukkan URL thread Twitter untuk memulai analisis sentimen.
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
